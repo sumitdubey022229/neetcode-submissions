@@ -1,0 +1,13 @@
+class Solution {
+    public int findDuplicate(int[] nums) {
+        for(int i=0;i<nums.length;i++){
+            int index =(int)Math.abs(nums[i])-1;
+            if(nums[index]<0){
+                return (int)Math.abs(nums[i]);
+            }else{
+                nums[index] = -nums[index];
+            }
+        }
+        return -1;
+    }
+}
